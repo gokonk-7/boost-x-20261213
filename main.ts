@@ -36,6 +36,15 @@ if (
   process.exit(1);
 }
 
+// The four posts answer four different pool posts, so their own ids must
+// also be four different numbers, never one post listed under two spellings
+// of the host name.
+const postIds = posts.map((p) => String(p).split('/status/')[1]);
+if (new Set(postIds).size !== postIds.length) {
+  console.error('POSTS.json lists the same post id more than once');
+  process.exit(1);
+}
+
 mkdirSync(outputDir, { recursive: true });
 try {
   copyFileSync(join(botDir, 'POSTS.json'), join(outputDir, 'POSTS.json'));
