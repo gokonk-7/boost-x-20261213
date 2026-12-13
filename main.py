@@ -1,0 +1,33 @@
+#!/usr/bin/env python3
+"""Same entry as main.ts, as a Python program (standard library only).
+
+Copies POSTS.json from the repository root into the output directory and
+exits 0, deterministically, with no network access. The entry is the four
+X posts in POSTS.json; nothing this program writes is scored.
+
+Local run:
+    MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out python3 main.py
+"""
+
+import os
+import shutil
+import sys
+
+
+def main() -> int:
+    bot_dir = os.environ.get("MAKEFUN_BOT_DIR", "/bot")
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(output_dir, exist_ok=True)
+    try:
+        shutil.copyfile(
+            os.path.join(bot_dir, "POSTS.json"),
+            os.path.join(output_dir, "POSTS.json"),
+        )
+    except OSError as err:
+        print(f"POSTS.json could not be copied from {bot_dir}: {err}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
